@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Dual Chat</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f1117; color: #e5e7eb;
+      display: flex; flex-direction: column;
+    }
+    .container {
+      flex: 1; display: flex; position: relative;
+      overflow: hidden; min-height: 0;
+    }
+    .pane { height: 100%; display: flex; flex-direction: column; position: relative; min-height: 0; }
+    .pane-left { flex: 4; }
+    .pane-right { flex: 6; }
+    .divider {
+      width: 4px; height: 100%; background: #232733;
+      cursor: col-resize; z-index: 10; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .divider:hover { background: #3b82f6; }
+    iframe { flex: 1; width: 100%; border: none; background: #fff; min-height: 0; }
+    footer {
+      background: #181b24; border-top: 1px solid #282c38;
+      padding: 4px 10px;
+      display: flex; align-items: center; gap: 6px;
+      height: 38px; flex-shrink: 0;
+    }
+    textarea {
+      flex: 1; height: 28px; max-height: 28px;
+      padding: 3px 8px; border-radius: 5px;
+      background: #0f1117; border: 1px solid #374151;
+      color: #f3f4f6; font-size: 13px; resize: none; outline: none;
+      line-height: 1.5; font-family: inherit;
+    }
+    textarea:focus { border-color: #3b82f6; }
+    .btn {
+      height: 28px; padding: 0 10px;
+      border: 1px solid #3b4252; border-radius: 4px;
+      font-size: 11px; cursor: pointer; white-space: nowrap;
+      display: flex; align-items: center; gap: 3px;
+      transition: all 0.15s; flex-shrink: 0;
+    }
+    .btn-send {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff; border: none; font-weight: 600; padding: 0 14px;
+    }
+    .btn-send:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+    .btn-util { background: #1e2130; color: #9ca3af; }
+    .btn-util:hover { background: #282c38; color: #e5e7eb; }
+    .status {
+      font-size: 10px; color: #6b7280; flex-shrink: 0;
+      max-width: 220px; overflow: hidden; text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <div class="pane pane-left" id="pane-left">
+      <iframe id="frame-perplexity" src="https://www.perplexity.ai"></iframe>
+    </div>
+    <div class="divider" id="divider"></div>
+    <div class="pane pane-right" id="pane-right">
+      <iframe id="frame-arena" src="https://arena.ai/search/side-by-side"></iframe>
+    </div>
+  </div>
+  <footer>
+    <textarea id="prompt-input" placeholder="Enter to send" rows="1"></textarea>
+    <button class="btn btn-send" id="send-btn">Send</button>
+    <button class="btn btn-util" id="reload-left">L</button>
+    <button class="btn btn-util" id="reload-right">R</button>
+    <button class="btn btn-util" id="reset-both">Reset</button>
+    <span class="status" id="status-text">Ready</span>
+  </footer>
+  <script src="workspace.js"></script>
+</body>
+</html>
